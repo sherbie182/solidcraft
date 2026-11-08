@@ -57,6 +57,7 @@ impl JsonSchema for SheetPaperScene {
                 ObjectKind::Sketch,
                 ObjectKind::PlacedSymbol,
                 ObjectKind::RevisionTag,
+                ObjectKind::FamilyTable,
                 ObjectKind::TitleBlock,
             ],
             true,
