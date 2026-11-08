@@ -85,6 +85,7 @@ pub(crate) fn kind_of(record: &SheetTable) -> ObjectKind {
         Kind::PartsList(_) => ObjectKind::PartsList,
         Kind::Revision => ObjectKind::RevisionTable,
         Kind::Family(_) => ObjectKind::FamilyTable,
+        Kind::General(_) => ObjectKind::GeneralTable,
     }
 }
 
@@ -207,8 +208,8 @@ fn corner_of(place: Place, sized: Aabb2, space: Aabb2) -> Vec2 {
 }
 
 /// `record`'s rows: a revision table's from the drawing's revisions; a family table's from the
-/// configurations of the design it lists; a parts list's from the design it lists, each with how
-/// many balloons point at it; or why it can't be listed.
+/// configurations of the design it lists; a general table's from its own cells; a parts list's
+/// from the design it lists, each with how many balloons point at it; or why it can't be listed.
 fn rows_of(s: &Session, d: &Drawing, record: &SheetTable) -> std::result::Result<Vec<Row>, String> {
     let list = match &record.kind {
         Kind::Revision => return Ok(d.revisions.table_rows(d.revisions.per_sheet.then_some(record.sheet))),
@@ -217,6 +218,7 @@ fn rows_of(s: &Session, d: &Drawing, record: &SheetTable) -> std::result::Result
             return Err(format!("component {} has no configurations: a design's configurations are its own", family.of.component));
         }
         Kind::Family(family) => return s.drawn(d, family.of.source).map(|s| Family::rows(&s.doc)).map_err(|why| why.to_string()),
+        Kind::General(general) => return Ok(general.rows(&record.table)),
         Kind::PartsList(list) => list,
     };
     // The design it lists, asked as every reader of a source asks: a linked design is refused, never read as this one.
