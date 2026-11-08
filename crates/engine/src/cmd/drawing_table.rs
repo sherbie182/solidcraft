@@ -65,7 +65,7 @@ pub static COMMANDS: &[CommandSpec] = &[
         .output(output_schema_for::<TableResult>)
         .params(
             "table: its id; set: {sheet?, list?: {component?, levels?, group_by?, group_children?, show_purchased_contents?, press_in_hardware?: a row for each kind of press-in hardware, true on a new list, mass?: \
-             {unit: g|kg|lb, decimals}}, columns?, heading?: top|bottom, row_height_mm?, cap_mm?, filter?, overrides?, split?: {rows, gap_mm?, side?: left|right} or null, place?: \
+             {unit: g|kg|lb, decimals}}, columns?, heading?: top|bottom, row_height_mm?, cap_mm?, filter?, overrides?, split?: {rows, gap_mm?, side?: left|right} or null, sort?: [{column, descending?}] (at most 4, the first first, each level of a parts list on its own; [] for the list's order), place?: \
              {anchor: {corner, offset_mm?}} or {at: [x, y]}}, columns, filter ({only?, ballooned?: sheet|drawing: only the rows \
              a balloon there reads, text?}) and overrides as a drawing saves them → as \
              drawing.table.add. One undo step, none when nothing changes.",
@@ -288,6 +288,7 @@ fn apply(s: &Session, d: &Drawing, table: &mut SheetTable, set: TableSet, cmd: &
             ("filter", set.filter),
             ("overrides", set.overrides),
             ("split", set.split),
+            ("sort", set.sort),
         ],
         cmd,
     )?;
