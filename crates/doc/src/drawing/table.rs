@@ -329,7 +329,7 @@ impl Family {
     pub fn rows(doc: &Document) -> Vec<table::Row> {
         let configs = &doc.configs;
         let keys: Vec<String> = configs.columns.iter().map(|c| doc.config_key(c)).collect();
-        let row = |config: &crate::config::ConfigRow| {
+        let row = |config: &std::sync::Arc<crate::config::ConfigRow>| {
             // A key longer than a row's field key can be names no column, so it is left out.
             let cells = keys.iter().zip(&config.cells).filter(|(key, _)| key.len() <= table::MAX_KEY_BYTES);
             let mut fields: BTreeMap<String, String> = cells.map(|(key, cell)| (key.clone(), cell.clone())).collect();

@@ -226,7 +226,7 @@ fn a_lists_rows_carry_their_level_and_numbers_and_sort_within_each_level() {
     assert_eq!(numbers(2), [("count", 1.0), ("quantity", 1250.0)], "a length in millimetres, shown in metres");
     let mut definition = Kind::PartsList(parts).default_table();
     definition.sort = vec![table::SortKey { column: "name".into(), descending: true }];
-    let laid = definition.layout(&rows, solidcore_record::Vec2::new(400.0, 280.0), &|t, cap| t.len() as f64 * cap / 2.0).unwrap();
+    let laid = definition.layout(&rows, cad_values::Vec2::new(400.0, 280.0), &|t, cap| t.len() as f64 * cap / 2.0).unwrap();
     let items: Vec<&str> = laid.rows.iter().map(|r| r.cells[0].lines[0].text.as_str()).collect();
     assert_eq!(items, ["3", "2", "2.1"], "Peg, then Frame with its Washer under it");
 }
@@ -438,7 +438,7 @@ fn configured() -> Document {
         ConfigColumn::Suppress(99),
     ];
     let row =
-        |name: &str, width: &str, hole: &str| ConfigRow { name: name.into(), cells: vec![width.into(), hole.into(), "Steel".into(), "false".into()] };
+        |name: &str, width: &str, hole: &str| std::sync::Arc::new(ConfigRow { id: 0, name: name.into(), cells: vec![width.into(), hole.into(), "Steel".into(), "false".into()] });
     doc.configs.rows =
         vec![row("Default", "20 mm", "5 mm"), row("Small", "10 mm", "3 mm"), row("Large", "9 mm", "8 mm"), row("Medium", "w * 2", "6 mm")];
     doc.configs.active = Some("Large".into());
@@ -465,7 +465,7 @@ fn a_family_table_lists_each_configuration_in_order() {
     assert_eq!(left_out, LeftOut::default());
     definition.sort = vec![table::SortKey { column: "param_width".into(), descending: false }];
     let measure = |text: &str, cap: f64| text.chars().count() as f64 * cap / 2.0;
-    let laid = definition.layout(&rows, solidcore_record::Vec2::new(0.0, 280.0), &measure).unwrap();
+    let laid = definition.layout(&rows, cad_values::Vec2::new(0.0, 280.0), &measure).unwrap();
     let cell = |row: usize, at: usize| laid.rows[row].cells[at].lines.first().map(|l| l.text.clone());
     // Natural text order: 9 mm before 10 mm, and an expression after the numbers' text.
     assert_eq!((0..4).map(|row| cell(row, 1)).collect::<Vec<_>>(), ["9 mm", "10 mm", "20 mm", "w * 2"].map(|t| Some(t.to_string())));
@@ -475,9 +475,10 @@ fn a_family_table_lists_each_configuration_in_order() {
     let mut fewer = doc.clone();
     fewer.configs.columns.remove(1);
     for row in &mut fewer.configs.rows {
+        let row = std::sync::Arc::make_mut(row);
         row.cells.remove(1);
     }
-    let laid = definition.layout(&Family::rows(&fewer), solidcore_record::Vec2::new(0.0, 280.0), &measure).unwrap();
+    let laid = definition.layout(&Family::rows(&fewer), cad_values::Vec2::new(0.0, 280.0), &measure).unwrap();
     assert!(laid.rows.iter().all(|row| row.cells[2].lines.is_empty()), "HOLE_D is gone from the design");
     assert_eq!(laid.rows[0].cells[1].lines[0].text, "9 mm");
 }

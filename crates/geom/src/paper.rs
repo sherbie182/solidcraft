@@ -229,7 +229,7 @@ impl ObjectKind {
                 DrawnFor::View => 3,
                 DrawnFor::Sheet => 5,
             },
-            ObjectKind::PartsList | ObjectKind::RevisionTable => 4,
+            ObjectKind::PartsList | ObjectKind::RevisionTable | ObjectKind::FamilyTable | ObjectKind::GeneralTable => 4,
             ObjectKind::Fill => 4,
             ObjectKind::Sketch | ObjectKind::PlacedSymbol | ObjectKind::RevisionTag => 5,
             ObjectKind::TitleBlock | ObjectKind::Provenance => 6,
