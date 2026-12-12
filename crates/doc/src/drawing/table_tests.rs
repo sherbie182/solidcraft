@@ -437,8 +437,9 @@ fn configured() -> Document {
         ConfigColumn::Material("Body 1".into()),
         ConfigColumn::Suppress(99),
     ];
-    let row =
-        |name: &str, width: &str, hole: &str| std::sync::Arc::new(ConfigRow { id: 0, name: name.into(), cells: vec![width.into(), hole.into(), "Steel".into(), "false".into()] });
+    let row = |name: &str, width: &str, hole: &str| {
+        std::sync::Arc::new(ConfigRow { id: 0, name: name.into(), cells: vec![width.into(), hole.into(), "Steel".into(), "false".into()] })
+    };
     doc.configs.rows =
         vec![row("Default", "20 mm", "5 mm"), row("Small", "10 mm", "3 mm"), row("Large", "9 mm", "8 mm"), row("Medium", "w * 2", "6 mm")];
     doc.configs.active = Some("Large".into());

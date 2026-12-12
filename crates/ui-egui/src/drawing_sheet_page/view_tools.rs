@@ -143,6 +143,8 @@ pub(super) fn placed(kind: ObjectKind) -> bool {
             | ObjectKind::DatumFeature
             | ObjectKind::PartsList
             | ObjectKind::RevisionTable
+            | ObjectKind::FamilyTable
+            | ObjectKind::GeneralTable
             | ObjectKind::RevisionTag
             | ObjectKind::SheetImage
             | ObjectKind::ViewLabel

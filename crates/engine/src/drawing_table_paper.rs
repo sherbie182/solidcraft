@@ -1,7 +1,6 @@
-//! A sheet's tables placed and on paper (#3874): each parts list's, revision table's or family
-//! table's rows
-//! read, its columns fitted to what the drawing's fonts really set, the whole where its record says,
-//! and its words in its cells. A table's corner can only be named once its size is known, so it is
+//! A sheet's tables placed and on paper (#3874): each parts list's, revision table's, family
+//! table's or general table's rows read, its columns fitted to what the drawing's fonts really
+//! set, the whole where its record says, and its words in its cells. A table's corner can only be named once its size is known, so it is
 //! laid out at the origin first and placed second; one measure of each word serves both, and its
 //! words go on paper as they were measured, never shaped again.
 //!
@@ -30,7 +29,7 @@ use solidcraft_geom::Aabb2;
 use solidcraft_geom::cell::{HAlign, Part};
 use solidcraft_geom::paper::text::Font;
 use solidcraft_geom::paper::{Group, Item, ObjectKind};
-use solidcraft_geom::table::{BALLOONED, Heading, Row, Table, TableLayout};
+use solidcraft_geom::table::{BALLOONED, Row, Table, TableLayout};
 use solidcraft_sketch::{Outcome, PaperFonts, PaperLines, TextStyle};
 
 use crate::Session;

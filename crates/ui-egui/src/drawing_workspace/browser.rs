@@ -294,6 +294,8 @@ fn show_objects(app: &mut SolveApp, rows: &mut Rows<'_>, drawing: &Drawing, shee
             let label = match table_kind {
                 Some(table::Kind::PartsList(_)) => tr!(app, "ui.drawing_browser_parts_list").to_string(),
                 Some(table::Kind::Revision) => tr!(app, "ui.drawing_browser_revision_table").to_string(),
+                Some(table::Kind::Family(_)) => tr!(app, "ui.drawing_browser_family_table").to_string(),
+                Some(table::Kind::General(_)) => tr!(app, "ui.drawing_browser_general_table").to_string(),
                 None => solidcraft_ui_text::format(&format!("ui.drawing_browser_{kind}"), &[("number", &(index + 1).to_string())]),
             };
             let editor = matches!(kind, "table" | "dimension" | "note").then(|| page_for(drawing, object)).flatten();

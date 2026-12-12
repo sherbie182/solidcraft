@@ -500,7 +500,7 @@ pub(crate) fn follow_selection(app: &mut SolveApp) {
     // A table opens nothing when picked, as before: its editor waits for a double-click.
     let kind = one
         .and_then(|object| page_for(app.session.drawing("drawing.inspect").ok()?, object))
-        .filter(|kind| !matches!(*kind, "parts_list" | "revision_table"));
+        .filter(|kind| !matches!(*kind, "parts_list" | "revision_table" | "family_table" | "general_table"));
     if let (Some(object), Some(kind)) = (one, kind) {
         edit_object(app, kind, object);
         app.drawing_workspace.shown_for = Some(object);
@@ -735,6 +735,8 @@ pub(crate) fn page_for(drawing: &solidcraft_engine::doc::drawing::Drawing, objec
         drawing.tables.by_id(object).map(|table| match table.kind {
             Kind::PartsList(_) => "parts_list",
             Kind::Revision => "revision_table",
+            Kind::Family(_) => "family_table",
+            Kind::General(_) => "general_table",
         })
     }
 }
@@ -744,7 +746,7 @@ pub(super) fn edit_object(app: &mut SolveApp, kind: &str, object: u64) {
         "view" => ("drawing.view.edit", "view"),
         "dimension" => ("drawing.dimension.edit", "dimension"),
         "note" => ("drawing.note.edit", "note"),
-        "parts_list" | "revision_table" => ("drawing.table.edit", "table"),
+        "parts_list" | "revision_table" | "family_table" | "general_table" => ("drawing.table.edit", "table"),
         "feature_frame" => ("drawing.gdt.frame.edit", "frame"),
         "datum_feature" => ("drawing.gdt.datum.edit", "datum"),
         _ => return,

@@ -1,0 +1,34 @@
+{
+  "en": {
+    "ui.drawing_browser_family_table": "Family table",
+    "ui.drawing_browser_general_table": "General table"
+  },
+  "ar": {
+    "ui.drawing_browser_family_table": "جدول العائلة",
+    "ui.drawing_browser_general_table": "جدول عام"
+  },
+  "de": {
+    "ui.drawing_browser_family_table": "Variantentabelle",
+    "ui.drawing_browser_general_table": "Allgemeine Tabelle"
+  },
+  "he": {
+    "ui.drawing_browser_family_table": "טבלת משפחה",
+    "ui.drawing_browser_general_table": "טבלה כללית"
+  },
+  "ja": {
+    "ui.drawing_browser_family_table": "ファミリーテーブル",
+    "ui.drawing_browser_general_table": "汎用テーブル"
+  },
+  "ko": {
+    "ui.drawing_browser_family_table": "패밀리 테이블",
+    "ui.drawing_browser_general_table": "일반 테이블"
+  },
+  "vi": {
+    "ui.drawing_browser_family_table": "Bảng họ chi tiết",
+    "ui.drawing_browser_general_table": "Bảng chung"
+  },
+  "zh": {
+    "ui.drawing_browser_family_table": "系列表",
+    "ui.drawing_browser_general_table": "通用表格"
+  }
+}

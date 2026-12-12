@@ -872,6 +872,8 @@ pub fn show(app: &mut SolveApp, ui: &mut egui::Ui) -> bool {
                 | ObjectKind::Note
                 | ObjectKind::PartsList
                 | ObjectKind::RevisionTable
+                | ObjectKind::FamilyTable
+                | ObjectKind::GeneralTable
                 | ObjectKind::FeatureFrame
                 | ObjectKind::DatumFeature
         );
@@ -888,7 +890,10 @@ pub fn show(app: &mut SolveApp, ui: &mut egui::Ui) -> bool {
     if owns_tools
         && response.double_clicked()
         && !placing
-        && !hit.is_some_and(|hit| drawing.has_object(hit.object) || matches!(hit.kind, ObjectKind::PartsList | ObjectKind::RevisionTable))
+        && !hit.is_some_and(|hit| {
+            drawing.has_object(hit.object)
+                || matches!(hit.kind, ObjectKind::PartsList | ObjectKind::RevisionTable | ObjectKind::FamilyTable | ObjectKind::GeneralTable)
+        })
         && let (Some(point), Some(at)) = (on_paper, response.interact_pointer_pos())
     {
         crate::drawing_workspace::edit_title_cell(app, sheet, point, at);
@@ -1018,6 +1023,8 @@ fn kind_name(kind: ObjectKind) -> &'static str {
         ObjectKind::TitleBlock => "title_block",
         ObjectKind::PartsList => "parts_list",
         ObjectKind::RevisionTable => "revision_table",
+        ObjectKind::FamilyTable => "family_table",
+        ObjectKind::GeneralTable => "general_table",
         ObjectKind::SheetImage => "sheet_image",
         ObjectKind::SheetBorder => "sheet_border",
         ObjectKind::DrawingBorder => "drawing_border",

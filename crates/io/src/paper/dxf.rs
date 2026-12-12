@@ -67,7 +67,16 @@ const FURNITURE_WIDE_MM: f64 = 0.5;
 
 /// Whether `kind` is the sheet's own furniture, drawn in fixed widths.
 fn is_furniture(kind: ObjectKind) -> bool {
-    matches!(kind, ObjectKind::SheetBorder | ObjectKind::DrawingBorder | ObjectKind::TitleBlock | ObjectKind::PartsList | ObjectKind::RevisionTable)
+    matches!(
+        kind,
+        ObjectKind::SheetBorder
+            | ObjectKind::DrawingBorder
+            | ObjectKind::TitleBlock
+            | ObjectKind::PartsList
+            | ObjectKind::RevisionTable
+            | ObjectKind::FamilyTable
+            | ObjectKind::GeneralTable
+    )
 }
 
 /// The layer of a stroke `width_mm` wide, dashed in `pattern` lengths, in a line group whose wide

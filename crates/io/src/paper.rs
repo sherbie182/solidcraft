@@ -143,6 +143,8 @@ pub fn line_role(kind: ObjectKind, shape: Shape) -> LineRole {
         | ObjectKind::TitleBlock
         | ObjectKind::PartsList
         | ObjectKind::RevisionTable
+        | ObjectKind::FamilyTable
+        | ObjectKind::GeneralTable
         | ObjectKind::SheetImage
         | ObjectKind::RevisionTag
         | ObjectKind::Sketch

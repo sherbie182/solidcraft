@@ -269,7 +269,7 @@ fn checked_kind(kind: ObjectKind) -> Option<CheckedKind> {
         ObjectKind::RevisionTag => Some(CheckedKind::RevisionTag),
         ObjectKind::FeatureFrame => Some(CheckedKind::FeatureFrame),
         ObjectKind::DatumFeature => Some(CheckedKind::DatumFeature),
-        ObjectKind::PartsList | ObjectKind::RevisionTable => Some(CheckedKind::Table),
+        ObjectKind::PartsList | ObjectKind::RevisionTable | ObjectKind::FamilyTable | ObjectKind::GeneralTable => Some(CheckedKind::Table),
         // Images are painted with the border and aren't among the objects: read on their own.
         ObjectKind::SheetImage | ObjectKind::SheetBorder | ObjectKind::DrawingBorder | ObjectKind::TitleBlock | ObjectKind::Provenance => None,
     }
